@@ -80,7 +80,7 @@ has settled, so you do not need sleeps.
 
 | Call | Does |
 |---|---|
-| `__nama.version` | Helper API version (4 = available in production, `setField` honours disabled fields) |
+| `__nama.version` | Helper API version (4 = available in production, `setField` honours disabled fields; 5 = grid lines nested in an object, such as a term's settings, can be read and written) |
 | `__nama.state()` | `{loggedIn, routeName, entityType, view, id, pageId, ready, loading, dirty, errorCount, dialogOpen}` |
 | `__nama.ready()` / `whenReady(ms?)` | Is the screen settled / wait until it is (default 60 s). On a list it waits for the first page of rows |
 | `__nama.login(user, pwd, ms?)` | Log in and wait for ready. Only when the user has handed you credentials (see above) |
@@ -89,7 +89,7 @@ has settled, so you do not need sleeps.
 | `__nama.searchMenu(text)` / `openMenu(text, i?, ms?)` | Search the top menu like the search box does / open match number `i` (default 0) |
 | `__nama.fields(filter?)` | Field IDs and labels on every tab of the open record — use it to find the ID behind a label |
 | `__nama.focusField(id)` | Switch to the field's tab and scroll it into view (exact ID) |
-| `__nama.getField(id, row?)` | Read a value. Grid cells: `row` = line index (0-based), id = `<grid>.<column>` |
+| `__nama.getField(id, row?)` | Read a value. Grid cells: `row` = line index (0-based), id = `<grid>.<column>`. The grid part may be dotted for lines nested in an object, e.g. `getField("termConfig.configList.liquidationComponent", 1)` on a document term (needs version 5) |
 | `__nama.setField(id, value, row?)` | Write a value and run the same logic as typing it. Returns `{value, error, errors}`. Throws for a disabled or hidden field |
 | `__nama.fieldError(id)` | The validation message on one field |
 | `__nama.save(behavior?, ms?)` | `'SaveAsDraft'` or `'SaveAndCommit'` (**the default — see safety rule 2**). Returns `{saved, pending, dialog, errors, state}` |
