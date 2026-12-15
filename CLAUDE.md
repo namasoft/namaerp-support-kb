@@ -181,7 +181,7 @@ grep "مفرد راتب" namaerp-dm/docs/public/llms.txt              # the enti
 grep -l "مفرد راتب" namaerp-dm/docs/public/dm-json/*.json     # every entity with a FIELD of that label
 ```
 
-`llms.txt` finds the entity itself. The `dm-json` grep lists dozens of files, one for every
+`llms.txt` finds the entity itself. The `dm-json` grep lists several files, one for every
 entity that has a field with that label (`AggHRLoanDocument.json` comes before
 `SalaryComponent.json`), so use it to find where a value is referenced, not to find the entity.
 
