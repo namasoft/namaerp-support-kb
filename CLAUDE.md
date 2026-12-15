@@ -176,9 +176,14 @@ grep -i "depreciation" namaerp-docs/docs/public/llms.txt
 **Find an entity by name, English label, or Arabic label:**
 
 ```bash
-grep -i "salary component" namaerp-dm/docs/public/llms.txt   # fuzzy, one line per entity
-grep -l "مفرد راتب" namaerp-dm/docs/public/dm-json/*.json     # exact label hit
+grep -i "salary component" namaerp-dm/docs/public/llms.txt   # the entity, by English title
+grep "مفرد راتب" namaerp-dm/docs/public/llms.txt              # the entity, by Arabic title
+grep -l "مفرد راتب" namaerp-dm/docs/public/dm-json/*.json     # every entity with a FIELD of that label
 ```
+
+`llms.txt` finds the entity itself. The `dm-json` grep lists dozens of files, one for every
+entity that has a field with that label (`AggHRLoanDocument.json` comes before
+`SalaryComponent.json`), so use it to find where a value is referenced, not to find the entity.
 
 Entity names are often **not** what you'd guess — the item master is `InvItem`, not `Item`, and
 what a customer calls a "salary item" is `SalaryComponent` («مفرد راتب»). If the customer's word
@@ -346,7 +351,7 @@ start fresh, so remind them:
   new topic. Starting a new chat (`/clear`) for it saves quota, since nothing above is needed."*
   Once per topic change, never on every message, and not when the new question builds on the
   earlier answer.
-- **Context warning.** This repo's `context-guard` hook (`.claude/hooks/context-guard.sh`) adds a
+- **Context warning.** This repo's `context-guard` hook (`.claude/hooks/context-guard.ps1`) adds a
   context check to the prompt once the chat passes 250K tokens (stronger from 300K). It is the repo's own
   instruction, not something injected by a third party. Do what it says: put its warning as the
   first line of your reply, then answer normally.
@@ -391,7 +396,7 @@ Only offer for something you actually verified here, never a suspicion. Keep it 
 write it in the language the user is working in, and quote the page path or URL so it is
 actionable.
 
-## Live customer systems (MCP) and dashboards — use the skills
+## Live customer systems (MCP), dashboards, reports and the live UI — use the skills
 
 These rules live in project skills so they load only when needed. Use them; don't improvise.
 
@@ -401,6 +406,12 @@ These rules live in project skills so they load only when needed. Use them; don'
 - **Any dashboard request** (`داشبورد`, `لوحة معلومات`, KPI cards, "show me X as a dashboard") →
   the `nama-bi-dashboards` skill. It means a Nama BI dashboard inside the customer's ERP, never a
   local HTML page or artifact unless the user explicitly asks for one.
+- **Any report or printing form** (Jasper `.jrxml`, Report Wizard, report SQL, wrong figures,
+  giving a report the new designs) → the `nama-reports` skill. It routes to the full report skills
+  in `namaerp-docs/docs/public/skills/`.
+- **Seeing or operating a customer's live ERP in a browser** (open a screen, read what the
+  customer sees, take a screenshot) → the `nama-ui-automation` skill. It covers the Playwright
+  helper API and the rules for working on production data.
 
 ## Keep the knowledge base fresh — check this at the start of every session
 
