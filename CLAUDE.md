@@ -32,16 +32,17 @@ English screen or field name. Answer in the language they asked in. Arabic quest
 
 ## The two knowledge sources
 
-### 1. `namaerp-docs/docs/` — the user documentation (~2400 markdown files)
+### 1. `namaerp-docs/docs/` — the user documentation (2,500+ markdown files)
 
 ```
 docs/
   getting-started/     installation, requirements, nama.properties, 2FA
-  modules/             20 functional modules (accounting, hr, supplychain, pos, ...) — ~700 files
+  modules/             20 functional modules (accounting, hr, supplychain, pos, ...)
   platform/            cross-module features: approvals, screen modifier, security,
-                       reports, BI, list views, import/export, entity flows, DMS  — ~155 files
-  entity-flows/        reference for every entity flow, by module (English only) — ~315 files
+                       reports, BI, list views, import/export, entity flows, DMS
+  entity-flows/        reference for every entity flow, by module (English only)
                        groovy/ = tested Groovy script examples, one page each
+  business-scenarios/  end-to-end setups for a type of business (trading, contracting, POS, ...)
   admin/               troubleshooting, reprocessing (quantities/costs/ledger), DB utils
   integration/         Nama ERP API, attendance machines, invoice retriever, JDBC
   release-notes/       monthly release notes by year (2016 onwards)
@@ -53,9 +54,9 @@ docs/
 Two things to know:
 
 - **`docs/ar/` is a full translation mirror** (except `entity-flows/`, which is English only).
-  `docs/modules/accounting/accounts.md` and `docs/ar/modules/accounting/accounts.md` are the same
-  page. When you grep, this doubles every hit. Search one side deliberately (see below) instead of
-  drowning in duplicates.
+  `docs/modules/accounting/ledger-setup/accounts.md` and
+  `docs/ar/modules/accounting/ledger-setup/accounts.md` are the same page. When you grep, this
+  doubles every hit. Search one side deliberately (see below) instead of drowning in duplicates.
 - **Release notes exist in both languages**, one page per month:
   `docs/release-notes/<year>/nama-erp-<yyyymm>-release-notes.md` and the same path under `docs/ar/`.
   Use them for "when was this feature added / did this change in a recent version" questions.
@@ -64,7 +65,7 @@ Pages are hand-written prose with real screenshots, `::: info` / `::: warning` c
 menu paths like **Accounting → Settings → Ledger**. Those menu paths are gold for support —
 quote them verbatim.
 
-### 2. `namaerp-dm/docs/public/dm-json/` — the data model (~2000 entities + ~800 enums)
+### 2. `namaerp-dm/docs/public/dm-json/` — the data model (2,000+ entities, 800+ enums)
 
 This is **machine-readable JSON, not prose**. It is the authoritative answer for anything about
 tables, columns, field types, and relationships.
@@ -88,7 +89,8 @@ An entity file looks like this:
   "fields": [
     { "id": "accountCategory", "column": "accountCategory_id",
       "ar": "تصنيف الحساب", "en": "Category",
-      "type": "Reference", "refTo": "AccountCategory" },
+      "type": "Reference", "refTo": "AccountCategory",
+      "refPath": "/modules/accounting/AccountCategory.html" },
     { "id": "altCode", "column": "altCode", "ar": "الكود الإنجليزي",
       "en": "English Code", "type": "Text" }
   ]
@@ -97,7 +99,8 @@ An entity file looks like this:
 
 Field keys: `id` = property name used in criteria/queries/entity-flow params · `column` =
 actual DB column (`columns` array for multi-column generic references) · `ar`/`en` = the labels
-the customer sees on screen · `type` · `refTo` = target entity for references · `enum` = enum
+the customer sees on screen · `type` · `refTo` = target entity for references · `refPath` = the
+target entity's page (prefix it with `https://dm.namasoft.com` to cite it) · `enum` = enum
 type name for enum fields.
 
 **The `ar`/`en` labels are the bridge from what the customer says to what the database calls it.**
@@ -107,7 +110,7 @@ A user asking about "تصنيف الحساب" is asking about `Account.accountCa
 
 ## How to search — this matters
 
-The corpus is large (250 MB, 4800+ files). Naive greps return hundreds of hits or time out.
+The corpus is large (hundreds of MB, thousands of files). Naive greps return hundreds of hits or time out.
 Use these patterns.
 
 **Find the doc page for a topic** — search English docs only, excluding the Arabic mirror:
@@ -157,8 +160,8 @@ Three things to know about these keys:
   order. Quote the `menu` value verbatim when telling a support person where to click — it is the
   system's own wording, odd casing and all (`Point of sale`, `Recuring Document`, `BUDGETS`).
 - **A page with no `entities` key is not a bug.** Concept pages, glossaries, FAQs and report
-  catalogues have no screen behind them and are deliberately left blank. Coverage is roughly 660 of
-  the 850 pages under `modules/` and `platform/`, plus a few admin and integration pages.
+  catalogues have no screen behind them and are deliberately left blank. Most pages under
+  `modules/` and `platform/` have one, as do a few admin and integration pages.
 - **Every `entity-flows/` page carries `entities: [EntityFlow]`**, so keep
   `--exclude-dir=entity-flows` when looking for a screen's guide, as above.
 
@@ -224,7 +227,7 @@ cat namaerp-dm/docs/public/dm-json/enums/DocumentFileStatus.json
 ls namaerp-docs/docs/entity-flows/*/EAGenJournalEntry.md
 ```
 
-Scoping rules of thumb: always pass `--include='*.md'` when grepping docs (there are ~4,900 PNGs),
+Scoping rules of thumb: always pass `--include='*.md'` when grepping docs (there are thousands of PNGs),
 always add `--exclude-dir=ar` unless you specifically want Arabic, and prefer `grep -l`
 (filenames) first, then read the two or three files that matter. The docs say a document is
 *processed*, not *posted* — search with their word.
@@ -314,8 +317,8 @@ So:
 
 3. **Cite where it came from**, both locally and as a live link the support person can send to
    a customer:
-   - Doc page: `namaerp-docs/docs/modules/accounting/chart-of-accounts.md` →
-     https://docs.namasoft.com/modules/accounting/chart-of-accounts.html
+   - Doc page: `namaerp-docs/docs/modules/accounting/ledger-setup/chart-of-accounts.md` →
+     https://docs.namasoft.com/modules/accounting/ledger-setup/chart-of-accounts.html
    - Entity: `namaerp-dm/docs/public/dm-json/Account.json` →
      https://dm.namasoft.com/modules/accounting/Account.html
      (each entity JSON carries its own `page` URL — use that, don't build it by hand)
