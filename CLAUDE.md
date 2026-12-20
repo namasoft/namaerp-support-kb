@@ -253,7 +253,8 @@ matches, read the skill file first and follow it:
 
 | Skill | Use it when |
 |---|---|
-| `groovy-writer.md` | writing or fixing a Groovy script for an entity flow (EA…, a validation or action in Groovy) |
+| `groovy-writer.md` | writing or fixing a Groovy script for an entity flow (EA…, a validation or action in Groovy); new scripts use the `nama` object |
+| `web-app-builder.md` | building or fixing a Web App or a dashboard's HTML widget (`تطبيق ويب`, a custom page, portal or kiosk) and its SQL and Groovy endpoints |
 | `dashboard-designer.md` | building or fixing a BI dashboard, widget or cross filter inside Nama (`داشبورد`, KPI cards, a chart that shows wrong or unfiltered figures) |
 | `report-writer.md` | writing or fixing a Jasper report (`.jrxml`), its SQL and parameters, or a Report Wizard report |
 | `report-design.md` | giving a hand-written report or printing form the run-time designs (Theme colors / Modern / Classic), summary cards, the "Powered by" footer |
@@ -412,6 +413,9 @@ These rules live in project skills so they load only when needed. Use them; don'
 - **Seeing or operating a customer's live ERP in a browser** (open a screen, read what the
   customer sees, take a screenshot) → the `nama-ui-automation` skill. It covers the Playwright
   helper API and the rules for working on production data.
+- **A Web App or custom page** (`تطبيق ويب`, `صفحة مخصصة`, a portal, kiosk or mobile page, a dashboard's HTML
+  widget) → the `nama-web-apps` skill. It lives inside the customer's ERP and uses the logged-in session, never an
+  API key in the page.
 
 ## Keep the knowledge base fresh — check this at the start of every session
 
